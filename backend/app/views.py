@@ -7,6 +7,7 @@ from django.views.decorators.csrf import csrf_exempt
 
 import json
 
+
 @csrf_exempt
 def build(request):
     try:
@@ -17,6 +18,5 @@ def build(request):
         return HttpResponseBadRequest(e.msg)
 
 
-
 def download(request):
-    return JsonResponse({'status': 'request received'})
+    return JsonResponse({"status": "request received"})
