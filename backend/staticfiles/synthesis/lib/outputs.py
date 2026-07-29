@@ -65,7 +65,9 @@ class Outputs:
             dim_wire = self._create_wire(wire_name + "_dim", dim.nbytes) 
             type_wire = self._create_wire(wire_name + "_type", type.nbytes)
             # By default allocate 256 bytes to the SHM Object, if the space needed is more then allocate that much space
-            data_size = data.nbytes if data.nbytes > 256 else 256 
+            # check_type() may have widened the dtype, so size this off the promoted one
+            needed_size = np.dtype(final_type).itemsize * max(data.size, 1)
+            data_size = needed_size if needed_size > 256 else 256
             data_wire = self._create_wire(self.outputs[name]["wire"], data_size)
 
             # Create array that accesses SHM Object's buffer to store the dimensions of the data being passed
