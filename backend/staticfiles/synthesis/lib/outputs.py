@@ -44,8 +44,8 @@ class Outputs:
 
         # Store the array data in the appropriate variables
         data = np.array(data)
-        shape = np.array(data.shape)
-        dim = np.array([len(shape)])
+        shape = np.array(data.shape, dtype=np.int64)
+        dim = np.array([len(shape)], dtype=np.int64)
         # Check if the data type needs modifications, get the modified type after calling the function
         final_type = self.check_type(data.dtype.str)
         type = np.array([final_type], dtype='<U6')
